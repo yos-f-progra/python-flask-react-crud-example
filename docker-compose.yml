@@ -1,10 +1,30 @@
-version: '3'
 services:
   mongo:
-    image: mongo
-    restart: always
-    ports:
-     - "27017:27017"
+    image: mongo:4.4
     environment:
       MONGO_INITDB_ROOT_USERNAME: mongo_user
       MONGO_INITDB_ROOT_PASSWORD: mongo_secret
+    ports:
+      - "27019:27017"
+    volumes:
+      - db_data:/data/db
+
+  backend:
+    build: .
+    environment:
+      MONGO_URL: mongodb://mongo_user:mongo_secret@mongo:27017/
+    ports:
+      - "4433:4433"
+    depends_on:
+      - mongo
+    restart: on-failure
+
+  frontend:
+    build: ./app/http/web/app
+    ports:
+      - "3004:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

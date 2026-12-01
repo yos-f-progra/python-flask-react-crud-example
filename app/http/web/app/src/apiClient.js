@@ -17,7 +17,7 @@ class APIClient {
   }
 
   deleteKudo(repo) {
-    return this.perform('delete', `/kudos/${repo.id}`);
+    return this.perform('delete', `/kudo/${repo.id}`);
   }
 
   getKudos() {
